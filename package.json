@@ -1,0 +1,17 @@
+{
+  "name": "eth-dual-strategy-app",
+  "version": "0.3.0",
+  "private": true,
+  "description": "ETH 长线吸筹 + 短线回补策略工具：PWA 交易软件界面 + 免费云端自动报告（08:00/18:00）+ 大行情实时监控",
+  "scripts": {
+    "report": "node scripts/generate-report.mjs --mode=auto",
+    "report:short": "node scripts/generate-report.mjs --mode=short",
+    "report:long": "node scripts/generate-report.mjs --mode=long",
+    "monitor": "node scripts/monitor.mjs",
+    "test": "node scripts/test-report.mjs",
+    "test:ui": "node scripts/test-ui.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

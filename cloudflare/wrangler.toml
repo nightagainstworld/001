@@ -1,0 +1,27 @@
+name = "eth-bigmove-monitor"
+main = "worker.js"
+compatibility_date = "2026-01-01"
+
+[triggers]
+crons = ["* * * * *"]
+
+[vars]
+MOVE5M_PCT = "0.8"
+MOVE15M_PCT = "1.5"
+VOL_RATIO = "3"
+COOLDOWN_SEC = "300"
+LEVELS = "1401,1440,1484,1500"
+
+# 强烈建议绑定 KV（免费额度足够），用于 5 分钟冷却去重：
+#   npx wrangler kv namespace create ETH_KV
+# 然后把返回的 id 填进来，取消注释：
+# [[kv_namespaces]]
+# binding = "ETH_KV"
+# id = "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+
+# 手机推送（二选一或都配）：
+#   npx wrangler secret put NTFY_TOPIC      # 手机 ntfy 订阅的 topic
+#   npx wrangler secret put TG_BOT_TOKEN
+#   npx wrangler secret put TG_CHAT_ID
+# 可选：
+#   [vars] NTFY_URL = "https://ntfy.sh"

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#080b10">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>ETH 双策略助手</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header>
+  <div class="ticker">
+    <div>
+      <div class="sym">ETH/USDT <span class="badge">永续</span></div>
+      <div id="subtitle">加载中…</div>
+    </div>
+    <div>
+      <div class="price" id="head-price">—</div>
+      <div class="chg" id="head-chg">—</div>
+    </div>
+  </div>
+  <div class="extra" id="head-extra"></div>
+</header>
+
+<main>
+  <section id="view-market" class="view active"></section>
+  <section id="view-short" class="view"></section>
+  <section id="view-long" class="view"></section>
+  <section id="view-report" class="view"></section>
+  <section id="view-more" class="view"></section>
+</main>
+
+<nav id="tabbar">
+  <button data-tab="market" class="active"><b>▤</b>行情</button>
+  <button data-tab="short"><b>⚡</b>短线</button>
+  <button data-tab="long"><b>◈</b>长线</button>
+  <button data-tab="report"><b>▦</b>报告</button>
+  <button data-tab="more"><b>⚙</b>更多</button>
+</nav>
+
+<div id="toast"></div>
+
+<script src="config.js"></script>
+<script src="report.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
