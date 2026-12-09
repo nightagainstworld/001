@@ -1,0 +1,70 @@
+name: ETH 策略报告
+
+on:
+  schedule:
+    - cron: '0 0 * * *'
+    - cron: '0 10 * * *'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'short / long / auto'
+        required: false
+        default: 'auto'
+      slot:
+        description: 'morning / evening（留空自动判断）'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+concurrency:
+  group: eth-strategy-reports
+  cancel-in-progress: false
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Generate report & push
+        env:
+          BARK_URL: ${{ secrets.BARK_URL }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          NTFY_URL: ${{ vars.NTFY_URL }}
+          TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
+          TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
+          DINGTALK_WEBHOOK: ${{ secrets.DINGTALK_WEBHOOK }}
+          FEISHU_WEBHOOK: ${{ secrets.FEISHU_WEBHOOK }}
+          SERVERCHAN_KEY: ${{ secrets.SERVERCHAN_KEY }}
+          MVRV: ${{ vars.MVRV }}
+          ETF_FLOW: ${{ vars.ETF_FLOW }}
+          BTC_PRICE: ${{ vars.BTC_PRICE }}
+        run: |
+          MODE="${{ github.event.inputs.mode || 'auto' }}"
+          SLOT="${{ github.event.inputs.slot }}"
+          if [ -z "$SLOT" ]; then
+            if [ "${{ github.event.schedule }}" = "0 10 * * *" ]; then SLOT=evening; else SLOT=morning; fi
+          fi
+          echo "mode=$MODE slot=$SLOT"
+          node scripts/generate-report.mjs --mode="$MODE" --slot="$SLOT"
+
+      - name: Commit reports (for PWA to display)
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add reports
+          if ! git diff --cached --quiet; then
+            git commit -m "reports: $(date -u +%FT%TZ)"
+            git push
+          else
+            echo "no report changes"
+          fi
